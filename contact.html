@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تواصل معي – عمرو محمود</title>
+<style>
+body {
+  margin:0;
+  font-family: "Cairo", sans-serif;
+  background-color: black;
+  overflow: hidden;
+  color: #fff;
+  position: relative;
+  height: 100vh;
+}
+
+.bg-animation div {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top:0;
+  left:0;
+}
+
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.8;
+}
+
+/* حركة النجوم عشوائية */
+@keyframes moveStar {
+  0% { transform: translate(0,0); opacity:0.8; }
+  50% { transform: translate(var(--x), var(--y)); opacity:0.2; }
+  100% { transform: translate(calc(var(--x)*2), calc(var(--y)*2)); opacity:0.8; }
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  text-align: center;
+}
+
+h1 { font-size: clamp(32px,5vw,60px); margin:0; }
+.subtitle { color: #aaa; margin:5px 0; }
+
+.icons {
+  display: flex;
+  gap: 25px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.icon-btn {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  display: flex;
+  justify-content:center;
+  align-items:center;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.2);
+  transition: all 0.3s ease;
+  box-shadow: 0 0 15px 3px rgba(255,255,255,0.4); /* هالة بيضاء حول الأيقونة */
+}
+
+.icon-btn img {
+  width:40px;
+  height:40px;
+  filter: brightness(1.5);
+}
+
+.icon-btn:hover {
+  background: rgba(255,255,255,0.2);
+  transform: scale(1.1);
+}
+
+footer {
+  margin-top: 50px;
+  font-size: 14px;
+  cursor:pointer;
+  color: #aaa;
+}
+</style>
+</head>
+<body>
+
+<div class="bg-animation" id="bg"></div>
+
+<div class="container">
+  <h1>تواصل معي</h1>
+  <p class="subtitle">اختر أي منصة للتواصل</p>
+
+  <div class="icons">
+    <a class="icon-btn" href="https://www.tiktok.com/@9.b.y.7?is_from_webapp=1&sender_device=pc" target="_blank">
+      <img src="https://img.icons8.com/?size=100&id=118640&format=png&color=ffffff" alt="TikTok">
+    </a>
+    <a class="icon-btn" href="https://www.instagram.com/xx___1__king___1__xx/" target="_blank">
+      <img src="https://img.icons8.com/?size=100&id=32323&format=png&color=ffffff" alt="Instagram">
+    </a>
+    <a class="icon-btn" href="https://wa.me/201507722927" target="_blank">
+      <img src="https://img.icons8.com/?size=100&id=16713&format=png&color=ffffff" alt="WhatsApp">
+    </a>
+    <a class="icon-btn" href="https://www.facebook.com/share/14KPjppkhuN/" target="_blank">
+      <img src="https://img.icons8.com/?size=100&id=118497&format=png&color=ffffff" alt="Facebook">
+    </a>
+    <a class="icon-btn" href="https://t.me/KING5484" target="_blank">
+      <img src="https://img.icons8.com/?size=100&id=63306&format=png&color=ffffff" alt="Telegram">
+    </a>
+  </div>
+
+  <footer onclick="window.location.href='حقوق.html'">
+    © جميع الحقوق محفوظة لعمرو محمود
+  </footer>
+</div>
+
+<script>
+// إنشاء النجوم عشوائياً
+const bg = document.getElementById('bg');
+function createStar() {
+  const star = document.createElement('div');
+  star.className = 'star';
+  const size = Math.random()*3 +1;
+  star.style.width = size+'px';
+  star.style.height = size+'px';
+  star.style.top = Math.random()*100+'%';
+  star.style.left = Math.random()*100+'%';
+  const x = (Math.random()*200 -100)+'px';
+  const y = (Math.random()*200 -100)+'px';
+  star.style.setProperty('--x', x);
+  star.style.setProperty('--y', y);
+  const duration = Math.random()*20+10;
+  star.style.animation = `moveStar ${duration}s infinite alternate`;
+  bg.appendChild(star);
+}
+
+// إنشاء 200 نجمة
+for(let i=0;i<200;i++){
+  createStar();
+}
+</script>
+
+</body>
+</html>

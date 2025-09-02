@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حقوق الموقع – عمرو محمود</title>
+<style>
+body {
+  margin:0;
+  font-family: "Cairo", sans-serif;
+  background-color: black;
+  overflow: hidden;
+  color: #ffa500; /* اللون البرتقالي */
+  position: relative;
+  height: 100vh;
+}
+
+.bg-animation div {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top:0;
+  left:0;
+}
+
+.star {
+  position: absolute;
+  background: #ffa500; /* نجوم برتقالية */
+  border-radius: 50%;
+  opacity: 0.8;
+}
+
+@keyframes moveStar {
+  0% { transform: translate(0,0); opacity:0.8; }
+  50% { transform: translate(var(--x), var(--y)); opacity:0.2; }
+  100% { transform: translate(calc(var(--x)*2), calc(var(--y)*2)); opacity:0.8; }
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  text-align: center;
+}
+
+h1 { font-size: clamp(32px,5vw,60px); margin:0; }
+.subtitle { color: #ffa500; margin:5px 0; }
+
+footer {
+  margin-top: 50px;
+  font-size: 14px;
+  cursor:pointer;
+  color: #ffa500;
+}
+</style>
+</head>
+<body>
+
+<div class="bg-animation" id="bg"></div>
+
+<div class="container">
+  <h1>حقوق الموقع</h1>
+  <p class="subtitle">© جميع الحقوق محفوظة لعمرو محمود</p>
+
+  <footer onclick="alert('صفحة حقوق الموقع - التصميم والتطوير بواسطة عمرو محمود')">
+    اضغط هنا لمزيد من المعلومات عن الحقوق
+  </footer>
+</div>
+
+<script>
+// إنشاء النجوم العشوائية
+const bg = document.getElementById('bg');
+function createStar() {
+  const star = document.createElement('div');
+  star.className = 'star';
+  const size = Math.random()*3 +1;
+  star.style.width = size+'px';
+  star.style.height = size+'px';
+  star.style.top = Math.random()*100+'%';
+  star.style.left = Math.random()*100+'%';
+  const x = (Math.random()*200 -100)+'px';
+  const y = (Math.random()*200 -100)+'px';
+  star.style.setProperty('--x', x);
+  star.style.setProperty('--y', y);
+  const duration = Math.random()*20+10;
+  star.style.animation = `moveStar ${duration}s infinite alternate`;
+  bg.appendChild(star);
+}
+
+// إنشاء 200 نجمة
+for(let i=0;i<200;i++){
+  createStar();
+}
+</script>
+
+</body>
+</html>
