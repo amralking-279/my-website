@@ -3,78 +3,119 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>سيرتي الذاتية – عمرو محمود</title>
+  <title>CV - عمرو محمود</title>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;600;800&display=swap" rel="stylesheet">
   <style>
-    :root{
-      --bg:#000; 
-      --text:#e6e6e6;
-      --accent:#35c2ff;
-      --card:#0f1117;
-      --radius:22px;
-      --shadow:0 10px 30px rgba(0,0,0,.35);
+    :root {
+      --bg: #000;
+      --text: #e6e6e6;
+      --accent: #35c2ff;
+      --green: #32cd32;
+      --box-bg: rgba(53, 194, 255, 0.1);
+      --radius: 22px;
     }
-    *{box-sizing:border-box}
-    html, body{margin:0; padding:0; height:100%; font-family:"Cairo", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; background:var(--bg); color:var(--text);}
-    body{overflow-x:hidden;}
-    .wrap{min-height:100vh; display:grid; place-items:center; padding:24px; position:relative;}
-    .card{
-      width:min(900px, 100%);
-      background:rgba(15,17,23,0.9);
-      border-radius:var(--radius);
-      padding:28px;
-      box-shadow:var(--shadow);
-      backdrop-filter: blur(6px);
-      position:relative;
-      z-index:2;
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Cairo", system-ui, sans-serif;
+      background: black;
+      color: var(--text);
+      overflow: hidden;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
     }
-    h1, h2{margin:0 0 16px;}
-    h1{font-size:clamp(32px,5vw,52px);}
-    h2{font-size:clamp(24px,4vw,36px); color:var(--accent);}
-    p{line-height:1.8; font-size:18px; margin:8px 0;}
-    footer{margin-top:22px; text-align:center; font-size:14px; opacity:0.8; cursor:pointer;}
-    
-    /* خلفية النجوم */
-    .bg-animation{position:absolute; width:100%; height:100%; top:0; left:0; overflow:hidden; z-index:1;}
-    .star{position:absolute; width:2px; height:2px; background:#35c2ff; border-radius:50%; animation:moveStars linear infinite;}
-    @keyframes moveStars{
-      0%{transform:translateY(0) translateX(0);}
-      100%{transform:translateY(-1200px) translateX(400px);}
+
+    /* نجوم */
+    .stars, .stars2, .stars3, .stars4 {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0; left: 0;
+      background: transparent;
+      z-index: 0;
+    }
+
+    .stars div {
+      position: absolute;
+      border-radius: 50%;
+      background: white;
+      opacity: 0.8;
+      animation: twinkle linear infinite;
+    }
+
+    @keyframes twinkle {
+      0% { transform: translateY(0px); }
+      100% { transform: translateY(-1000px); }
+    }
+
+    /* المربع الرئيسي */
+    .cv-box {
+      position: relative;
+      z-index: 1;
+      background: var(--box-bg);
+      padding: 40px;
+      border-radius: var(--radius);
+      text-align: center;
+      width: min(500px, 90%);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 0 30px rgba(53,194,255,0.4);
+    }
+
+    h1 {
+      font-size: clamp(28px, 5vw, 48px);
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .green {
+      color: var(--green);
+      font-weight: 700;
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <!-- النجوم -->
-    <div class="bg-animation" id="bgStars"></div>
+  <!-- نجوم -->
+  <div class="stars" id="stars"></div>
+  <div class="stars2" id="stars2"></div>
+  <div class="stars3" id="stars3"></div>
+  <div class="stars4" id="stars4"></div>
 
-    <!-- الكارد -->
-    <section class="card">
-      <h1>عمرو محمود</h1>
-      <h2>معلومات عني</h2>
-      <p>أنا مبرمج مصري، عمري 20 سنة، صانع محتوى على تيك توك، ومهتم بتطوير الواجهات والتطبيقات.</p>
-      <p>أحب التعلم المستمر وتجربة كل جديد في عالم البرمجة والتكنولوجيا.</p>
-
-      <footer onclick="window.open('rights.html','_blank')">
-        جميع الحقوق محفوظة لعمرو محمود
-      </footer>
-    </section>
+  <!-- مربع السيرة الذاتية -->
+  <div class="cv-box">
+    <h1>Amr Mahmoud</h1>
+    <p>Age: 20</p>
+    <p>From: Cairo</p>
+    <p class="green">مبرمج مصر</p>
   </div>
 
   <script>
-    // توليد النجوم عشوائياً
-    const bgStars = document.getElementById('bgStars');
-    const totalStars = 150;
-    for(let i=0;i<totalStars;i++){
-      const star = document.createElement('div');
-      star.className = 'star';
-      star.style.top = Math.random()*100 + '%';
-      star.style.left = Math.random()*100 + '%';
-      star.style.width = star.style.height = Math.random()*3 + 1 + 'px';
-      star.style.animationDuration = (Math.random()*20 + 10) + 's';
-      star.style.opacity = Math.random();
-      bgStars.appendChild(star);
+    function createStars(container, count, sizeRange, speedRange) {
+      const parent = document.getElementById(container);
+      for (let i = 0; i < count; i++) {
+        const star = document.createElement('div');
+        const size = Math.random() * (sizeRange[1] - sizeRange[0]) + sizeRange[0];
+        star.style.width = size + 'px';
+        star.style.height = size + 'px';
+        star.style.left = Math.random() * 100 + '%';
+        star.style.top = Math.random() * 100 + '%';
+        const speed = Math.random() * (speedRange[1] - speedRange[0]) + speedRange[0];
+        star.style.animationDuration = speed + 's';
+        parent.appendChild(star);
+      }
     }
+
+    createStars('stars', 50, [1,3], [5,15]);
+    createStars('stars2', 40, [1,2], [10,20]);
+    createStars('stars3', 30, [2,4], [15,25]);
+    createStars('stars4', 20, [3,5], [20,30]);
   </script>
 </body>
 </html>
